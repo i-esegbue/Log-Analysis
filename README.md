@@ -1,4 +1,4 @@
-# Log Analysis: Unauthorized Account Creation and Persistence
+git# Log Analysis: Unauthorized Account Creation and Persistence
 
 ## Project Overview
 
@@ -76,17 +76,53 @@ These actions represent a complete intrusion chain involving initial access, dis
 
 ## Investigation Screenshots
 
-| 1 - Case Management | 2 - Valid Account and Initial Access |
-|---|---|
-| ![Microsoft Defender case management](images/1.Case%20management.png)<br><br>**Case management and triage**<br><br>The incident is marked true positive and assigned to a case owner. Related events show local-user creation and use of `net.exe` to add the rogue account to the Administrators group. | ![Valid account and initial access](images/2.%20valid%20account%20and%20initial%20access.png)<br><br>**Valid-account access**<br><br>The authentication timeline shows repeated Event ID 4625 failures from `10.10.10.50`, followed by successful Event ID 4624 network-logon activity for `iesegbue.com\ewilliams`. |
+### 1 - Case Management
 
-| 3 - All Active Sessions | 4A - Discovery: System Information |
-|---|---|
-| ![Active sessions](images/3.%20All%20Active%20Sessions%20on%20device.png)<br><br>**Active-session and logon-time discovery**<br><br>The KQL query and results confirm the relevant network-logon activity and user sessions associated with the compromised account. | ![System information discovery](images/4.%20Discovery%20Sysinfo.png)<br><br>**Host discovery**<br><br>The `systeminfo.exe` command was executed during the investigation window, showing that the threat actor collected host and operating-system configuration information. |
+<img src="images/1.Case%20management.png" alt="Microsoft Defender case management" width="100%">
 
-| 4B - Discovery: Current User | 5 - Execution and Persistence |
-|---|---|
-| ![Current-user discovery](images/4.%20Discovery%20whoami.png)<br><br>**User discovery**<br><br>The `whoami.exe` process and associated network source were identified. This validates system-owner and privilege-context discovery from the compromised endpoint. | ![Execution, persistence, escalation, and defense evasion](images/5.%20Execution%20and%20Persistence,%20Priveledge%20Escalation,%20Defense%20Evasion.png)<br><br>**Execution and persistence chain**<br><br>The evidence shows remote WinRM/PowerShell execution, `net.exe` account creation, Administrators-group membership changes, and `SpecialAccounts` Registry modifications to hide the accounts. |
+**Case management and triage**
+
+The incident is marked true positive and assigned to a case owner. Related events show local-user creation and use of `net.exe` to add the rogue account to the Administrators group.
+
+### 2 - Valid Account and Initial Access
+
+<img src="images/2.%20valid%20account%20and%20initial%20access.png" alt="Valid account and initial access" width="100%">
+
+**Valid-account access**
+
+The authentication timeline shows repeated Event ID 4625 failures from `10.10.10.50`, followed by successful Event ID 4624 network-logon activity for `iesegbue.com\ewilliams`.
+
+### 3 - All Active Sessions
+
+<img src="images/3.%20All%20Active%20Sessions%20on%20device.png" alt="Active sessions" width="100%">
+
+**Active-session and logon-time discovery**
+
+The KQL query and results confirm the relevant network-logon activity and user sessions associated with the compromised account.
+
+### 4A - Discovery: System Information
+
+<img src="images/4.%20Discovery%20Sysinfo.png" alt="System information discovery" width="100%">
+
+**Host discovery**
+
+The `systeminfo.exe` command was executed during the investigation window, showing that the threat actor collected host and operating-system configuration information.
+
+### 4B - Discovery: Current User
+
+<img src="images/4.%20Discovery%20whoami.png" alt="Current-user discovery" width="100%">
+
+**User discovery**
+
+The `whoami.exe` process and associated network source were identified. This validates system-owner and privilege-context discovery from the compromised endpoint.
+
+### 5 - Execution and Persistence
+
+<img src="images/5.%20Execution%20and%20Persistence,%20Priveledge%20Escalation,%20Defense%20Evasion.png" alt="Execution, persistence, escalation, and defense evasion" width="100%">
+
+**Execution and persistence chain**
+
+The evidence shows remote WinRM/PowerShell execution, `net.exe` account creation, Administrators-group membership changes, and `SpecialAccounts` Registry modifications to hide the accounts.
 
 ## Recommendations
 
