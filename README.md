@@ -1,4 +1,4 @@
-git# Log Analysis: Unauthorized Account Creation and Persistence
+# Log Analysis: Unauthorized Account Creation and Persistence
 
 ## Project Overview
 
